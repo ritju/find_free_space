@@ -292,7 +292,7 @@ void CarAvoidancePointServer::vehicleStopPointsCallback(
 }
 
 void CarAvoidancePointServer::roadModelsCallback(
-  const garage_road_model::msg::RoadModelArray::ConstSharedPtr msg, uint64_t generation)
+  const garage_utils_msgs::msg::RoadModelArray::ConstSharedPtr msg, uint64_t generation)
 {
   std::vector<garage_road_model::RoadModelData> roads;
   roads.reserve(msg->roads.size());
@@ -309,7 +309,7 @@ void CarAvoidancePointServer::roadModelsCallback(
     road.source_index = item.source_index;
     road.start_cap = load_points(item.start_cap);
     road.end_cap = load_points(item.end_cap);
-    auto load_side = [&](const garage_road_model::msg::SideBoundary & side) {
+    auto load_side = [&](const garage_utils_msgs::msg::SideBoundary & side) {
         garage_road_model::SideBoundary out;
         out.raw = load_points(side.raw);
         out.length = side.length;
@@ -401,9 +401,9 @@ void CarAvoidancePointServer::startTaskSubscriptions()
     [this, generation](geometry_msgs::msg::PoseArray::ConstSharedPtr msg) {
       vehicleStopPointsCallback(msg, generation);
     });
-  road_models_sub_ = create_subscription<garage_road_model::msg::RoadModelArray>(
+  road_models_sub_ = create_subscription<garage_utils_msgs::msg::RoadModelArray>(
     "/garage_road_models", latched,
-    [this, generation](garage_road_model::msg::RoadModelArray::ConstSharedPtr msg) {
+    [this, generation](garage_utils_msgs::msg::RoadModelArray::ConstSharedPtr msg) {
       roadModelsCallback(msg, generation);
     }, costmap_options);
 }

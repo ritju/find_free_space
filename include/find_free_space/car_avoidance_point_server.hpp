@@ -14,7 +14,7 @@
 
 #include "capella_ros_msg/action/find_car_avoidance_point.hpp"
 #include "capella_ros_msg/srv/is_car_passable.hpp"
-#include "garage_road_model/msg/road_model_array.hpp"
+#include "garage_utils_msgs/msg/road_model_array.hpp"
 #include "garage_road_model/road_model_query.hpp"
 #include "garage_utils_msgs/msg/polygons.hpp"
 #include "geometry_msgs/msg/polygon_stamped.hpp"
@@ -145,7 +145,7 @@ private:
   void globalCostmapCallback(const nav2_msgs::msg::Costmap::ConstSharedPtr msg, uint64_t generation);
   void specialTerrainCallback(const garage_utils_msgs::msg::Polygons::ConstSharedPtr msg, uint64_t generation);
   void vehicleStopPointsCallback(const geometry_msgs::msg::PoseArray::ConstSharedPtr msg, uint64_t generation);
-  void roadModelsCallback(const garage_road_model::msg::RoadModelArray::ConstSharedPtr msg, uint64_t generation);
+  void roadModelsCallback(const garage_utils_msgs::msg::RoadModelArray::ConstSharedPtr msg, uint64_t generation);
   std::optional<garage_road_model::RoadModelData> matchRoadModel(
     int source_index, const std::vector<garage_road_model::RoadModelData> & models,
     std::string & reason) const;
@@ -227,7 +227,7 @@ private:
   rclcpp::Subscription<nav2_msgs::msg::Costmap>::SharedPtr local_costmap_sub_;
   rclcpp::Subscription<garage_utils_msgs::msg::Polygons>::SharedPtr special_terrain_sub_;
   rclcpp::Subscription<geometry_msgs::msg::PoseArray>::SharedPtr vehicle_stop_points_sub_;
-  rclcpp::Subscription<garage_road_model::msg::RoadModelArray>::SharedPtr road_models_sub_;
+  rclcpp::Subscription<garage_utils_msgs::msg::RoadModelArray>::SharedPtr road_models_sub_;
   rclcpp_action::Server<FindCarAvoidancePoint>::SharedPtr action_server_;
   rclcpp::Client<IsCarPassable>::SharedPtr check_avoidance_service_;
   rclcpp::Client<GetParameters>::SharedPtr welt_parameters_client_;
